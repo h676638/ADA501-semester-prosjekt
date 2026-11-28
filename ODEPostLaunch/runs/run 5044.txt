@@ -1,0 +1,48 @@
+Initial launch speed: 5044.00 m/s
+Launch angle: 10.00 degrees
+Initial theoretical escape speed: 5027.03 m/s
+Maximum altitude: 45103658.62 km
+Maximum simulation time reached: 3252258068.43 s
+Final speed: 5009.74 m/s
+Final specific mechanical energy: -86757.79 J/kg
+Final total mechanical energy: -3.470e+09 J
+
+The spacecraft has returned to the Martian surface.
+
+
+
+
+mu_M = 4.2828e13       # Gravitational parameter (m^3/s^2)
+R_M = 3.3895e6         # Mean radius of Mars (m)
+g_M = 3.73             # Surface gravity (m/s^2)
+
+# Spacecraft
+m = 40000              # Total spacecraft mass (kg)
+D = 2.0                # Diameter (m)
+A = np.pi * (D / 2)**2 # Frontal area (m^2)
+Cd = 0.09              # Drag coefficient
+
+# Martian atmosphere (exponential approximation)
+rho_0 = 0.016           # Surface atmospheric density (kg/m^3)
+H = 11000               # Atmospheric scale height (m)
+
+# Launch conditions
+v_exit = 5044           # Initial launch speed (m/s)
+theta_deg = 10          # Launch angle above horizontal (degrees)
+h_0 = 0                  # Launch altitude (m)
+
+
+
+
+max_time = 4000000000  # Maximum simulation time (seconds)
+
+solution = solve_ivp(
+    equations,
+    [0, max_time],
+    initial_conditions,
+    method="RK45",
+    events=impact_event,
+    rtol=1e-8,
+    atol=1e-10,
+    max_step=25.0
+)
