@@ -32,7 +32,7 @@ h_0 = 0
 acceleration = 30 * 9.80665  # 30 Earth g (m/s^2)
 
 # Numerical settings
-max_time = 10000
+max_time = 10000000
 target_altitude = 300000     # 300 km
 
 # 2. Atmospheric Density
