@@ -201,7 +201,7 @@ specific_energy = 0.5 * speed**2 - mu_M / r
 total_energy = m * specific_energy
 
 
-# 8. Calculate Launcher Requirements
+# 8. Calculate Launcher Requirements (this is assuming the anayltical solutions calculated in part 2.1)
 
 launcher_length = required_velocity**2 / (2 * acceleration)
 acceleration_time = required_velocity / acceleration

@@ -106,7 +106,7 @@ impact_event.direction = -1
 
 # 5. Silve the differential equations using RK45
 
-max_time = 10000000  # Maximum simulation time (seconds)
+max_time = 1000000  # Maximum simulation time (seconds)
 
 solution = solve_ivp(
     equations,
